@@ -1,0 +1,49 @@
+---
+import { site } from '../data/site.js';
+import '../styles/global.css';
+const { title, description = 'Servicios TI profesionales para empresas en Calama y Antofagasta, sin necesidad de tener un departamento informático propio.' } = Astro.props;
+const full = title ? `${title} | ${site.name}` : `${site.name} | Servicios TI en Calama y Antofagasta`;
+const path = Astro.url.pathname;
+const nav = [['/', 'Inicio'], ['/servicios/', 'Servicios'], ['/planes/', 'Planes'], ['/nosotros/', 'Nosotros'], ['/contacto/', 'Contacto']];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.name, legalName: site.legal,
+  telephone: site.phone, email: site.emails[0], areaServed: site.zones.map((z) => ({ '@type': 'City', name: z })),
+  url: 'https://technovacompliance.com/', image: 'https://technovacompliance.com/logo.png',
+};
+---
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="/logo.png" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a href="/" class="brand"><img src="/logo.png" alt="" width="40" height="44" /><span>TechNova <b>Compliance</b></span></a>
+      <nav aria-label="Principal">
+        {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+        <a class="btn small" href="/contacto/">Cotizar</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="footer">
+    <div class="wrap grid3">
+      <div><strong>{site.name}</strong><p>Servicios TI profesionales, sin departamento informático propio.</p><p class="muted">Una división de {site.legal}</p></div>
+      <div><strong>Contacto</strong><p><a href={`tel:+${site.phoneRaw}`}>{site.phone}</a></p>{site.emails.map((e) => <p><a href={`mailto:${e}`}>{e}</a></p>)}</div>
+      <div><strong>Cobertura</strong><p>{site.zones.join(' · ')}</p><p><a href="/privacidad/">Política de privacidad</a></p></div>
+    </div>
+    <p class="wrap copy">© {new Date().getFullYear()} {site.legal}. Chile.</p>
+  </footer>
+  <a class="wa" href={site.whatsapp()} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
+</body>
+</html>

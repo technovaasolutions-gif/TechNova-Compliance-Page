@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services, plans } from '../data/site.js';
+const options = [...services.map((s) => s.title), ...plans.map((p) => 'Plan ' + p.name), 'Otro'];
+---
+<Base title="Contacto" description="Solicita una cotización de servicios TI en Calama y Antofagasta.">
+  <div class="page-head"><div class="wrap"><h1>Contacto</h1><p class="muted">Cuéntanos qué necesitas y te respondemos a la brevedad.</p></div></div>
+  <section class="block"><div class="wrap grid3" style="align-items:start">
+    <form id="f" method="post" action="/enviar.php" style="grid-column:span 2;max-width:none">
+      <label>Nombre<input name="nombre" required maxlength="100" autocomplete="name" /></label>
+      <label>Empresa (opcional)<input name="empresa" maxlength="100" autocomplete="organization" /></label>
+      <label>Correo<input type="email" name="correo" required maxlength="120" autocomplete="email" /></label>
+      <label>Teléfono (opcional)<input name="telefono" maxlength="30" autocomplete="tel" /></label>
+      <label>Servicio de interés
+        <select name="servicio" id="servicio">{options.map((o) => <option>{o}</option>)}</select>
+      </label>
+      <label>Mensaje<textarea name="mensaje" rows="5" required maxlength="2000"></textarea></label>
+      <label class="hp" aria-hidden="true">No completar<input name="web" tabindex="-1" autocomplete="off" /></label>
+      <label style="font-weight:400"><span><input type="checkbox" name="acepto" required style="width:auto" /> Acepto la <a href="/privacidad/">política de privacidad</a>.</span></label>
+      <button class="btn" type="submit">Enviar solicitud</button>
+      <div id="out" role="status" aria-live="polite"></div>
+    </form>
+    <aside>
+      <h2 style="font-size:1.3rem">Escríbenos directo</h2>
+      <p><a class="btn" href={site.whatsapp()} target="_blank" rel="noopener">WhatsApp</a></p>
+      <p><a href={`tel:+${site.phoneRaw}`}>{site.phone}</a></p>
+      {site.emails.map((e) => <p><a href={`mailto:${e}`}>{e}</a></p>)}
+      <p class="muted">Atención en {site.zones.join(' y ')}.</p>
+    </aside>
+  </div></section>
+  <script is:inline>
+    const q = new URLSearchParams(location.search).get('servicio');
+    const sel = document.getElementById('servicio');
+    if (q) [...sel.options].forEach((o) => { if (o.text === q) sel.value = q; });
+    const f = document.getElementById('f'), out = document.getElementById('out');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const b = f.querySelector('button'); b.disabled = true;
+      out.className = ''; out.textContent = 'Enviando…';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f) });
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j.error || 'error');
+        out.className = 'msg ok'; out.textContent = 'Gracias, recibimos tu solicitud. Te contactaremos pronto.'; f.reset();
+      } catch (_) {
+        out.className = 'msg err'; out.textContent = 'No pudimos enviar el formulario. Escríbenos por WhatsApp o al correo indicado.';
+      }
+      b.disabled = false;
+    });
+  </script>
+</Base>

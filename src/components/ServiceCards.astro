@@ -1,0 +1,15 @@
+---
+import { services } from '../data/site.js';
+const { detail = false } = Astro.props;
+---
+<div class="grid">
+  {services.map((s) => (
+    <article class="card" id={s.slug}>
+      <div class="ico" aria-hidden="true">{s.icon}</div>
+      <h3>{s.title}</h3>
+      <p>{s.text}</p>
+      {detail && <p class="muted"><strong>Ideal para:</strong> {s.who}</p>}
+      {detail && <a href={`/contacto/?servicio=${encodeURIComponent(s.title)}`}>Cotizar este servicio →</a>}
+    </article>
+  ))}
+</div>

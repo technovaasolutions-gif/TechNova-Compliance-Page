@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Política de privacidad">
+  <div class="page-head"><div class="wrap"><h1>Política de privacidad</h1></div></div>
+  <section class="block"><div class="wrap" style="max-width:760px">
+    <p><strong>Borrador:</strong> debe ser revisado por un asesor legal antes de publicarse.</p>
+    <p>{site.legal} recopila los datos que ingresas en el formulario de contacto (nombre, empresa, correo, teléfono y mensaje) únicamente para responder tu solicitud y enviarte cotizaciones.</p>
+    <p>No vendemos ni cedemos tus datos a terceros. Puedes solicitar acceso, rectificación o eliminación escribiendo a {site.emails[0]}.</p>
+  </div></section>
+</Base>

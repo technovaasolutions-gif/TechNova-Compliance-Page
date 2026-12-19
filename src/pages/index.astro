@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { site } from '../data/site.js';
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Calama · Antofagasta</p>
+      <h1>Tu departamento de TI, sin tener que armarlo.</h1>
+      <p>Servicios tecnológicos profesionales para empresas e instituciones: soporte, mantenimiento, desarrollo y datos, solos o en suscripción mensual.</p>
+      <div class="cta">
+        <a class="btn" href="/contacto/">Solicitar cotización</a>
+        <a class="btn ghost" href={site.whatsapp()} target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <h2>Nuestros servicios</h2>
+      <p class="lead">Una sola empresa para resolver la tecnología de tu operación.</p>
+      <ServiceCards />
+    </div>
+  </section>
+  <section class="block alt">
+    <div class="wrap">
+      <h2>Por qué TechNova Compliance</h2>
+      <div class="grid">
+        <div class="card"><h3>Sin área TI propia</h3><p>Accedes a servicios profesionales sin contratar ni mantener un equipo informático.</p></div>
+        <div class="card"><h3>Soluciones a tu medida</h3><p>Accesibles, escalables y adaptadas a cómo opera tu empresa.</p></div>
+        <div class="card"><h3>Presencia local</h3><p>Atención en Calama y Antofagasta, remota y presencial.</p></div>
+        <div class="card"><h3>Suscripción mensual</h3><p>Costos previsibles con planes de externalización TI y mantenimiento web.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Conversemos sobre tu necesidad</h2>
+      <p>Cuéntanos qué necesitas y te respondemos con una propuesta.</p>
+      <div class="cta" style="justify-content:center"><a class="btn" href="/contacto/">Cotizar ahora</a><a class="btn ghost" href="/planes/">Ver planes</a></div>
+    </div>
+  </section>
+</Base>

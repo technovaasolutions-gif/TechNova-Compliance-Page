@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { plans } from '../data/site.js';
+---
+<Base title="Planes por suscripción" description="Planes mensuales de externalización TI y mantenimiento web para empresas en Calama y Antofagasta.">
+  <div class="page-head"><div class="wrap"><h1>Planes por suscripción</h1><p class="muted">Servicio continuo y costos previsibles. Los valores se cotizan según tu operación.</p></div></div>
+  <section class="block"><div class="wrap">
+    <div class="grid">
+      {plans.map((p) => (
+        <article class={`card plan ${p.featured ? 'featured' : ''}`}>
+          <p class="tag">{p.tag}</p>
+          <h2 style="font-size:1.5rem">{p.name}</h2>
+          <p class="price">Cotiza tu plan</p>
+          <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+          <a class="btn" href={`/contacto/?servicio=${encodeURIComponent('Plan ' + p.name)}`}>Quiero este plan</a>
+        </article>
+      ))}
+    </div>
+    <p class="muted" style="margin-top:24px">Los planes son una base y se ajustan a la cantidad de equipos, usuarios y sedes.</p>
+  </div></section>
+</Base>
