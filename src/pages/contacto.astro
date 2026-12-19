@@ -6,7 +6,7 @@ const options = [...services.map((s) => s.title), ...plans.map((p) => 'Plan ' + 
 <Base title="Contacto" description="Solicita una cotización de servicios TI en Calama y Antofagasta.">
   <div class="page-head"><div class="wrap"><h1>Contacto</h1><p class="muted">Cuéntanos qué necesitas y te respondemos a la brevedad.</p></div></div>
   <section class="block"><div class="wrap grid3" style="align-items:start">
-    <form id="f" method="post" action="/enviar.php" style="grid-column:span 2;max-width:none">
+    <form id="f" method="post" action="/api/contacto/" style="grid-column:span 2;max-width:none">
       <label>Nombre<input name="nombre" required maxlength="100" autocomplete="name" /></label>
       <label>Empresa (opcional)<input name="empresa" maxlength="100" autocomplete="organization" /></label>
       <label>Correo<input type="email" name="correo" required maxlength="120" autocomplete="email" /></label>

@@ -3,7 +3,7 @@ export const site = {
   legal: 'TechNovaSolutions SpA',
   phone: '+56 9 9278 0185',
   phoneRaw: '56992780185',
-  emails: ['Alexis.marin@technovacompliance.com', import.meta.env.PUBLIC_CONTACT_EMAIL_2].filter(Boolean),
+  emails: ['Alexis.marin@technovacompliance.com', process.env.CONTACT_EMAIL_2].filter(Boolean),
   zones: ['Calama', 'Antofagasta'],
   whatsapp(msg = 'Hola, quiero cotizar un servicio de TechNova Compliance.') {
     return `https://wa.me/56992780185?text=${encodeURIComponent(msg)}`;
